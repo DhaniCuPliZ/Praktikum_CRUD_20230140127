@@ -47,4 +47,49 @@ public class UserController {
                 "data", result
         ));
     }
+    // GET USER BY ID
+    @GetMapping(
+            path = "/api/users/{id}",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Map<String, Object>> getUserById(@PathVariable("id") String id) {
+        UserDto result = userService.getUserById(id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+                "status", "success",
+                "data", result
+        ));
+    }
+
+    // UPDATE USER
+    @PutMapping(
+            path = "/api/users/{id}",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Map<String, Object>> updateUser(
+            @PathVariable("id") String id,
+            @RequestBody UserAddRequest request
+    ) {
+        UserDto result = userService.UpdateUser(id, request);
+
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+                "status", "success",
+                "data", result
+        ));
+    }
+
+    // DELETE USER
+    @DeleteMapping(
+            path = "/api/users/{id}",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<Map<String, Object>> deleteUser(@PathVariable("id") String id) {
+        userService.DeleteUser(id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+                "status", "success delete user with id " + id
+        ));
+    }
 }
+
